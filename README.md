@@ -37,3 +37,7 @@ make run DIR=app/receipts
 ```
 
 Replace `app/receipts` with the path to your receipt image directory.
+
+## Repository
+
+https://github.com/kiriakostsourekas-wq/AI1220-lab1-Kyriakos_Tsourekas
