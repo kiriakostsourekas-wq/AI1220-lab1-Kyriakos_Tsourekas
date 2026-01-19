@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+docs/
+app/receipts/
+COMMAND_API_OPENAI.txt
