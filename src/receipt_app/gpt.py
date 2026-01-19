@@ -7,6 +7,30 @@ client = OpenAI()
 CATEGORIES = ["Meals", "Transport", "Lodging", "Office Supplies", 
 "Entertainment", "Other"]
 
+def normalize_amount(data):
+    """Normalize the amount field to a float if possible.
+
+    Args:
+        data (dict): Model output containing an "amount" field.
+
+    Returns:
+        dict: The same dictionary with a normalized float "amount" value,
+        or None when the value cannot be parsed.
+    """
+    amount = data.get("amount")
+    if amount is None:
+        return data
+    if isinstance(amount, (int, float)):
+        data["amount"] = float(amount)
+        return data
+    if isinstance(amount, str):
+        cleaned = amount.strip().replace("$", "").replace(",", "")
+        try:
+            data["amount"] = float(cleaned)
+        except ValueError:
+            data["amount"] = None
+    return data
+
 def extract_receipt_info(image_b64):
     """Extract structured receipt fields from a base64-encoded image.
 
@@ -58,4 +82,5 @@ The output must be valid JSON.
             }
         ]
     )
-    return json.loads(response.choices[0].message.content)
+    data = json.loads(response.choices[0].message.content)
+    return normalize_amount(data)
